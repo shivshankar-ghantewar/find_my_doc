@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindMyDoc | Lost & Found Documents</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #172b4d;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 100px 0 80px;
+            background: linear-gradient(135deg, #edf6ff, #ffffff);
+        }
+
+        .hero-content {
+            padding: 25px 10px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #dff7fa;
+            color: #087e91;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* BOTH HEADINGS IN ONE LINE */
+
+        .hero-headings {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero-headings h1 {
+            font-size: clamp(20px, 2.4vw, 32px);
+            font-weight: 800;
+            color: #102a43;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        .hero-subtitle {
+            color: #079bb5;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #60758b;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        /* BUTTONS */
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .lost-btn {
+            background: #102a43;
+            color: white;
+        }
+
+        .lost-btn:hover {
+            background: #087e91;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .found-btn {
+            background: white;
+            color: #102a43;
+            border: 2px solid #102a43;
+        }
+
+        .found-btn:hover {
+            background: #102a43;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* HERO IMAGE */
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 480px;
+            height: 350px;
+            object-fit: contain;
+        }
+
+        /* TRUST SECTION */
+
+        .trust-section {
+            padding: 25px 0;
+            background: #102a43;
+            color: white;
+        }
+
+        .trust-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+        }
+
+        .trust-item i {
+            color: #45d6e6;
+            font-size: 25px;
+        }
+
+        .trust-item span {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading small {
+            color: #079bb5;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #102a43;
+            margin-top: 12px;
+        }
+
+        .section-heading p {
+            color: #718096;
+            margin-top: 12px;
+        }
+
+        .step-card {
+            background: white;
+            border: 1px solid #e3edf5;
+            border-radius: 14px;
+            padding: 30px 20px;
+            text-align: center;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(16, 42, 67, 0.09);
+            border-color: #45c6d7;
+        }
+
+        .step-icon {
+            width: 75px;
+            height: 75px;
+            background: #e4f8fa;
+            color: #078ca2;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 22px;
+        }
+
+        .step-number {
+            color: #079bb5;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .step-card h4 {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 10px 0;
+            color: #102a43;
+        }
+
+        .step-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta-section {
+            background: #102a43;
+            padding: 55px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            border-radius: 16px;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: #c4d6e5;
+            margin-bottom: 25px;
+        }
+
+        .cta-section a {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #45d6e6;
+            color: #102a43;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .cta-section a:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 991px) {
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-headings {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-image img {
+                height: 280px;
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .hero-headings {
+                gap: 10px;
+            }
+
+            .hero-headings h1 {
+                font-size: 19px;
+            }
+
+            .hero-subtitle {
+                font-size: 19px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .trust-item {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <div class="hero-content">
+
+                        <span class="hero-tag">
+                            <i class="bi bi-shield-check"></i>
+                            Lost Documents? We Can Help
+                        </span>
+
+                        <div class="hero-headings">
+                            <h1>Lost a Document?</h1>
+                            <h1>Found a Document?</h1>
+                        </div>
+
+                        <h3 class="hero-subtitle">
+                            Help Return It to Its Rightful Owner.
+                        </h3>
+
+                        <p>
+                            FindMyDoc helps connect people who have lost
+                            important documents with people who have found them.
+                            Report a document and take the first step towards
+                            getting it back.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="/lost" class="action-btn lost-btn">
+                                <i class="bi bi-file-earmark-x"></i>
+                                Report Lost Document
+                            </a>
+
+                            <a href="/found" class="action-btn found-btn">
+                                <i class="bi bi-search"></i>
+                                Report Found Document
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="hero-image">
+
+                        <img src="{{ url_for('static', filename='images/find_doc.jfif') }}"
+                             alt="Find lost documents">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRUST SECTION -->
+
+    <section class="trust-section">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <div class="trust-item">
+                        <i class="bi bi-clipboard-check"></i>
+                        <span>Simple Reporting</span>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="trust-item">
+                        <i class="bi bi-search"></i>
+                        <span>Document Matching</span>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="trust-item">
+                        <i class="bi bi-person-check"></i>
+                        <span>Owner Verification</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS SECTION -->
+
+    <section class="how-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <small>Simple Process</small>
+
+                <h2>How FindMyDoc Works</h2>
+
+                <p>
+                    Three simple steps to help reunite documents with their owners.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- STEP 1 -->
+
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            <i class="bi bi-file-earmark-plus"></i>
+                        </div>
+
+                        <span class="step-number">STEP 01</span>
+
+                        <h4>Report</h4>
+
+                        <p>
+                            Submit a report if you have lost a document
+                            or found someone else's document.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+
+                        <span class="step-number">STEP 02</span>
+
+                        <h4>Match & Verify</h4>
+
+                        <p>
+                            The system compares submitted details
+                            to identify possible matching reports.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <span class="step-number">STEP 03</span>
+
+                        <h4>Recover</h4>
+
+                        <p>
+                            Verify ownership through a safe process
+                            and arrange to recover your document.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="container">
+
+        <div class="cta-section">
+
+            <h2>Have You Lost or Found a Document?</h2>
+
+            <p>
+                Make a report today and help reconnect documents with their owners.
+            </p>
+
+            <a href="/lost">
+                Get Started
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

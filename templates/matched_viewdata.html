@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindMyDoc | Matched Documents</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3f7fc;
+            font-family: Arial, sans-serif;
+            color: #14244c;
+        }
+
+        .page-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 95px 20px 45px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #8490a2;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .header-icon {
+            color: #0796c7;
+            margin-right: 8px;
+        }
+
+        /* COUNT CARD */
+
+        .count-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            background: white;
+            border: 1px solid #e4edf5;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20, 36, 76, 0.05);
+        }
+
+        .count-icon {
+            height: 48px;
+            width: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            background: #e0f5ff;
+            color: #078bb8;
+            font-size: 23px;
+        }
+
+        .count-card h4 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .count-card span {
+            color: #8490a2;
+            font-size: 12px;
+        }
+
+        /* TABLE CARD */
+
+        .table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #e5edf5;
+            box-shadow: 0 5px 20px rgba(20, 36, 76, 0.06);
+        }
+
+        .table-heading {
+            margin-bottom: 20px;
+        }
+
+        .table-heading h5 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* MATCH STATUS */
+
+        .match-badge {
+            display: inline-block;
+            background: #e1f8eb;
+            color: #16854c;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .id-badge {
+            background: #e0f5ff;
+            color: #078bb8;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* TABLE */
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+            min-width: 950px;
+        }
+
+        .table thead th {
+            background: #14244c;
+            color: white;
+            padding: 15px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            color: #45546d;
+            font-size: 14px;
+        }
+
+        .table tbody tr:hover {
+            background: #f0f9ff;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #fff0f0;
+            color: #d94343;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .delete-btn:hover {
+            background: #d94343;
+            color: white;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-message {
+            text-align: center;
+            padding: 45px 15px;
+            color: #8490a2;
+        }
+
+        @media(max-width: 576px) {
+            .page-header h2 {
+                font-size: 23px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <div class="page-container">
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+                <h2>
+                    <i class="bi bi-check-circle-fill header-icon"></i>
+                    Matched Documents
+                </h2>
+
+                <p>Review documents matched between lost and found reports.</p>
+            </div>
+
+            <div class="count-card">
+
+                <div class="count-icon">
+                    <i class="bi bi-intersect"></i>
+                </div>
+
+                <div>
+                    <h4>{{ matched|length }}</h4>
+                    <span>Total Matched Records</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MATCHED TABLE -->
+
+        <div class="table-card">
+
+            <div class="table-heading">
+                <h5>
+                    <i class="bi bi-table me-2"></i>
+                    Matching Records
+                </h5>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Lost Doc Person</th>
+                            <th>Lost M.No</th>
+                            <th>Found Doc Person</th>
+                            <th>Found M.No</th>
+                            <th>Document Type</th>
+                            <th>Document No</th>
+                            <th>Owner City</th>
+                            <th>Match Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for i in matched %}
+
+                        <tr>
+
+                            <td>
+                                <i class="bi bi-person-circle me-1"></i>
+                                {{ i[0] }}
+                            </td>
+
+                            <td>{{ i[1] }}</td>
+
+                            <td>
+                                <i class="bi bi-person-check me-1"></i>
+                                
+                                {{ i[5] }}
+                            </td>
+
+                            <td>
+                                
+                                {{ i[6] }}
+                            </td>
+
+
+                            <td>{{ i[2] }}</td>
+
+
+
+                            <td>{{ i[3] }}</td>
+
+                            <td>
+                                <i class="bi bi-geo-alt me-1"></i>
+                                {{ i[4] }}</td>
+
+
+                            <td>
+                                <span class="match-badge">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    Matched
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="/delete/{{ i[3] }}" class="delete-btn"
+                                    onclick="return confirm('Are you sure you want to delete this matched record?')">
+
+                                    <i class="bi bi-trash3"></i>
+                                    Delete
+
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9">
+                                <div class="empty-message">
+                                    <i class="bi bi-search fs-1"></i>
+                                    <h5 class="mt-3">No Matching Documents</h5>
+                                    <p>No lost and found documents have matched yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
